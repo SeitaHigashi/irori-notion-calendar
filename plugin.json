@@ -5,7 +5,7 @@
   "state": "State.qml",
   "calendar": true,
   "settings": [
-    {"type": "secret", "label": "Integration token", "hint": "From notion.so/my-integrations. Kept in the keyring"},
+    {"type": "secret", "label": "Integration token", "hint": "From notion.so/my-integrations"},
     {"type": "text", "key": "dbId", "label": "Database ID", "hint": "The database that holds the events", "default": "", "placeholder": "32-character database ID"},
     {"type": "text", "key": "dateProp", "label": "Date property", "default": "Date"},
     {"type": "text", "key": "titleProp", "label": "Title property", "default": "Name"},
