@@ -89,13 +89,13 @@ QtObject {
     if (words) and.push({ property: titleProp, title: { contains: words } });
     if (from) and.push({ property: dateProp, date: { on_or_after: from } });
     if (to) and.push({ property: dateProp, date: { on_or_before: to } });
-    const body = { page_size: limit, sorts: [{ property: dateProp, direction: "ascending" }] };
+    const body = { page_size: limit, sorts: [{ property: dateProp, direction: "descending" }] };
     if (and.length) body.filter = { and };
     send("POST", "databases/" + encodeURIComponent(dbId) + "/query", body, (j, why) =>
       done(j && { events: (j.results ?? []).map(event), more: j.has_more === true }, why));
   }
 
-  // shortcut: one page (100 rows) from a month back to three months ahead; months outside that show no dots.
+  // shortcut: one page (100 rows), newest first, from a month back to three months ahead. Newest first keeps today and the days ahead inside the page even when the database has many past rows.
   // Paginate with next_cursor if that's too narrow.
   function sync() {
     if (!dbId) { status = ""; return; }
