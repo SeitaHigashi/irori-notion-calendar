@@ -35,9 +35,10 @@ Item {
     anchors { right: parent.right; verticalCenter: parent.verticalCenter }
     width: label.implicitWidth + 24
     height: 30
-    radius: 8
-    color: root.theme.ink(area.containsMouse ? 0.1 : 0.06)
+    radius: root.theme.radiusSm ?? 8
+    color: root.theme.ink(area.containsMouse && !root.api.feedback ? 0.1 : 0.06)
     Text { id: label; anchors.centerIn: parent; text: "Sync now"; color: root.theme.fg; font.family: root.theme.font; font.pixelSize: root.theme.textMd }
-    MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.s?.sync() }
+    MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.s?.sync()
+      Component.onCompleted: if (root.api.feedback) root.api.feedback(area) }
   }
 }
