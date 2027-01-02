@@ -31,3 +31,16 @@ With Nix: `programs.irori.plugins = [ irori-notion-calendar.packages.${pkgs.syst
 
 It syncs every 1 to 60 minutes (5 by default). In irori's low battery mode with "Pause calendar sync", only when the
 calendar is opened.
+
+## Develop
+
+```sh
+nix develop
+qsdev up                    # VM with this checkout at ~/.config/irori/plugins/notion-calendar
+qsdev enable notion-calendar # first boot / fresh guest disk
+qsdev reload                # after editing QML (9p does not forward inotify)
+plugin-lint                 # irori's plugin components check + qmllint syntax check
+```
+
+`tools/mock-api.py` runs on the host (`python3` is in the dev shell); in the VM set
+`pluginSettings.notion-calendar.apiBase` to `http://10.0.2.2:8788` and the token to `test`.
